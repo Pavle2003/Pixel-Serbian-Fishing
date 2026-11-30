@@ -4,17 +4,20 @@ extends Node2D
 @onready var hook_and_bait: Area2D = $HookAndBait
 @onready var worm_sprite: AnimatedSprite2D = $HookAndBait/AnimatedSprite2D
 
+const BAIT_ANIMATIONS := {
+	"glista": "hookWorm",
+	"kukuruz": "kukuruzhook",
+	"sir": "sir",
+	"ribica": "ribica"
+}
+
 var target_depth: float = 1.0 
 var fish_hooked: bool = false
 
 func _ready() -> void:
-	if worm_sprite and worm_sprite.sprite_frames:
-		if worm_sprite.sprite_frames.has_animation("hookWorm"):
-			worm_sprite.play("hookWorm")
-	
+	refresh_bait_visual()
 	update_depth(target_depth)
 	
-	# Povezujemo signale za sudar sa ribom u jezeru
 	if hook_and_bait:
 		hook_and_bait.body_entered.connect(_on_hook_body_entered)
 		hook_and_bait.area_entered.connect(_on_hook_area_entered)
@@ -32,21 +35,30 @@ func update_depth(new_depth: float) -> void:
 		underwater_line.add_point(Vector2(0, 0))
 		underwater_line.add_point(hook_and_bait.position)
 
-# Detekcija kada riba (CharacterBody2D ili RigidBody2D) udari u udicu
+func _is_valid_bait_for_fish(fish_node: Node) -> bool:
+	if fish_node.has_method("can_bite_current_bait"):
+		return fish_node.can_bite_current_bait()
+	var parent_fish := fish_node.get_parent()
+	if parent_fish and parent_fish.has_method("can_bite_current_bait"):
+		return parent_fish.can_bite_current_bait()
+	return true
+
 func _on_hook_body_entered(body: Node2D) -> void:
 	if fish_hooked:
 		return
 		
-	# Proveravamo da li je u pitanju riba (ako je u grupi "fish" ili ime sadrži "fish")
 	if body.is_in_group("fish") or "fish" in body.name.to_lower():
+		if not _is_valid_bait_for_fish(body):
+			return
 		trigger_bite(body)
 
-# Detekcija kada riba (Area2D) udari u udicu
 func _on_hook_area_entered(area: Area2D) -> void:
 	if fish_hooked:
 		return
 		
 	if area.is_in_group("fish") or "fish" in area.name.to_lower():
+		if not _is_valid_bait_for_fish(area):
+			return
 		trigger_bite(area)
 
 func trigger_bite(fish_node: Node) -> void:
@@ -61,17 +73,14 @@ func _attach_fish_deferred(fish_node: Node) -> void:
 	if not is_instance_valid(fish_node):
 		return
 		
-	# Isključujemo njeno samostalno kretanje i kolizije da ne nestane
 	if fish_node.has_method("set_physics_process"):
 		fish_node.set_physics_process(false)
 		
 	for child in fish_node.find_children("*", "CollisionShape2D"):
 		child.disabled = true
 		
-	# Čuvamo skalu da se riba ne smanji/poveća
 	var saved_scale = fish_node.scale
 	
-	# Prebacujemo je pod udicu i fiksiramo joj poziciju tačno na udicu
 	if fish_node.get_parent():
 		fish_node.get_parent().remove_child(fish_node)
 	
@@ -79,11 +88,18 @@ func _attach_fish_deferred(fish_node: Node) -> void:
 	fish_node.global_position = hook_and_bait.global_position + Vector2(0, 10)
 	fish_node.scale = saved_scale
 	
-	# Pokrećemo mini-igru kod igrača
 	var player = get_tree().get_first_node_in_group("player")
 	if player and player.has_method("start_fishing_minigame"):
 		player.start_fishing_minigame(fish_node)
 
-# Funkcija koja privlači ceo plovak i zakačenu ribu u desno (ka obali i igraču)
 func pull_float_towards_player(delta: float) -> void:
-	global_position.x += 40.0 * delta # Plus ide ka desnoj obali
+	global_position.x += 40.0 * delta
+
+func refresh_bait_visual() -> void:
+	var active_bait: String = GameManager.get_active_bait()
+	var anim_name: String = BAIT_ANIMATIONS.get(active_bait, "")
+
+	if anim_name != "" and worm_sprite and worm_sprite.sprite_frames and worm_sprite.sprite_frames.has_animation(anim_name):
+		worm_sprite.visible = true
+		worm_sprite.animation = anim_name
+		worm_sprite.play(anim_name)

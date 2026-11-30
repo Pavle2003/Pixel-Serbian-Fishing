@@ -2,6 +2,39 @@
 
 [ext_resource type="Script" uid="uid://bn8mjgxyn6tp6" path="res://fish.gd" id="1_hgn23"]
 [ext_resource type="Texture2D" uid="uid://fk7c5bnrc2ne" path="res://assets/fishes/saran.png" id="2_6ik3a"]
+[ext_resource type="Texture2D" uid="uid://cb8wi03i8try2" path="res://assets/fishes/bandar.png" id="2_oovoc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ik3a"]
+atlas = ExtResource("2_oovoc")
+region = Rect2(0, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlehx"]
+atlas = ExtResource("2_oovoc")
+region = Rect2(72, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgvfm"]
+atlas = ExtResource("2_oovoc")
+region = Rect2(144, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ndls"]
+atlas = ExtResource("2_oovoc")
+region = Rect2(216, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgahs"]
+atlas = ExtResource("2_oovoc")
+region = Rect2(288, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjgvs"]
+atlas = ExtResource("2_oovoc")
+region = Rect2(360, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbtcg"]
+atlas = ExtResource("2_oovoc")
+region = Rect2(432, 0, 72, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix0rj"]
+atlas = ExtResource("2_oovoc")
+region = Rect2(504, 0, 72, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oovoc"]
 atlas = ExtResource("2_6ik3a")
@@ -21,6 +54,35 @@ region = Rect2(1560, 0, 520, 320)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ng3n0"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ik3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlehx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgvfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ndls")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgahs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjgvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbtcg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ix0rj")
+}],
+"loop": 1,
+"name": &"BandarAnimated",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oovoc")
@@ -51,7 +113,7 @@ script = ExtResource("1_hgn23")
 [node name="Swim" type="AnimatedSprite2D" parent="Fish" unique_id=1145122393]
 scale = Vector2(0.37499997, 0.38125014)
 sprite_frames = SubResource("SpriteFrames_ng3n0")
-animation = &"SaranAnimated"
+animation = &"BandarAnimated"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Fish" unique_id=1408788966]
 shape = SubResource("RectangleShape2D_gsfjd")

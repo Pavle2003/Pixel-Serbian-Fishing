@@ -1,17 +1,26 @@
 [gd_scene format=3 uid="uid://dy38no1dmo8vp"]
 
 [ext_resource type="Script" uid="uid://bho7oecmqgokc" path="res://main.gd" id="1_7mycd"]
-[ext_resource type="Texture2D" uid="uid://c7gg3of487ng5" path="res://assets/map/map_scene_empty.png" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://flhqflocm7b5" path="res://player.gd" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dphlaen5hxnnu" path="res://assets/map/map_anim_spritesheet.png" id="2_dg77c"]
 [ext_resource type="Texture2D" uid="uid://ddrkncci7sa26" path="res://assets/player/fisherman_idle_spritesheet.png" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://dc20r16otbvek" path="res://sprite_2d.gd" id="3_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://cgwevfhmv7uk8" path="res://assets/player/fisherman_walk_left_spritesheet (2).png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bx1mkw10oufto" path="res://assets/player/fisherman_cast_sheet.png" id="4_272bh"]
 [ext_resource type="Texture2D" uid="uid://c35j4ymkcun3f" path="res://assets/shop/shop.png" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cytd6rc6pndms" path="res://catch_popup_ui.gd" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://xdqqa47mog4b" path="res://assets/shop/ram_za_ribu.png" id="9_efxa6"]
+[ext_resource type="Script" uid="uid://cq3cpea66rh5k" path="res://shop_ui.gd" id="9_getpj"]
 [ext_resource type="Texture2D" uid="uid://laua52h6ftf7" path="res://assets/shop/ok_button.png" id="10_dg77c"]
 [ext_resource type="Texture2D" uid="uid://dnf06alb6iny1" path="res://assets/icons/icon_fishbag.png" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://6sddok4md1k7" path="res://cuvarka_ui.tscn" id="12_dg77c"]
+[ext_resource type="PackedScene" uid="uid://7ks3sbina1q8" path="res://oprema_ui.tscn" id="14_vivmo"]
+[ext_resource type="Texture2D" uid="uid://cyrwcvjgthb26" path="res://assets/icons/inventory_icon.png" id="14_w48qg"]
+[ext_resource type="Script" uid="uid://cwrwhwxj07wgx" path="res://level_ui.gd" id="16_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://y1ny2nft8jra" path="res://assets/icons/gold_ram.png" id="17_074og"]
+[ext_resource type="Script" uid="uid://c5hcaohbd6kld" path="res://hud_stats.gd" id="18_82xsv"]
+[ext_resource type="Texture2D" uid="uid://d0d8qk3pudtky" path="res://assets/icons/gold.png" id="18_cegan"]
+[ext_resource type="Texture2D" uid="uid://cdgl4w32tib5q" path="res://assets/icons/meet.png" id="20_getpj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d13ii"]
 atlas = ExtResource("4_272bh")
@@ -209,6 +218,16 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsfjd"]
 size = Vector2(18, 36)
 
+[sub_resource type="Animation" id="Animation_ycdy4"]
+resource_name = "map_anim"
+length = 6.0
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w48qg"]
+_data = {
+&"map_anim": SubResource("Animation_ycdy4")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m0lpu"]
 size = Vector2(372, 110)
 
@@ -229,7 +248,11 @@ script = ExtResource("1_7mycd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1642247738]
 position = Vector2(320, 180)
-texture = ExtResource("1_h2yge")
+texture = ExtResource("2_dg77c")
+hframes = 6
+vframes = 4
+frame = 23
+script = ExtResource("3_ycdy4")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1400070313 node_paths=PackedStringArray("catch_popup_ui")]
 z_index = 1
@@ -250,6 +273,8 @@ position = Vector2(386, 232)
 shape = SubResource("RectangleShape2D_gsfjd")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=250859231]
+libraries/ = SubResource("AnimationLibrary_w48qg")
+autoplay = &"map_anim"
 
 [node name="FishingLine" type="Line2D" parent="Player" unique_id=1389454843]
 visible = false
@@ -293,6 +318,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("9_getpj")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/ShopUI" unique_id=2039739617]
 layout_mode = 1
@@ -392,6 +418,7 @@ grow_horizontal = 2
 color = Color(0.007843138, 1, 1, 1)
 
 [node name="CatchPopupUI" type="Control" parent="CanvasLayer" unique_id=895752065]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -433,10 +460,10 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -96.0
-offset_top = 17.0
+offset_top = 19.0
 offset_right = -35.0
-offset_bottom = 35.0
-theme_override_font_sizes/font_size = 12
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 11
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -481,9 +508,10 @@ texture_normal = ExtResource("10_dg77c")
 [node name="FishNameLabel" type="Label" parent="CanvasLayer/CatchPopupUI/Panel" unique_id=646462967]
 layout_mode = 0
 offset_left = 26.0
-offset_top = 33.0
+offset_top = 37.0
 offset_right = 198.0
-offset_bottom = 56.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 11
 horizontal_alignment = 1
 
 [node name="RanacButton" type="TextureButton" parent="CanvasLayer" unique_id=1119046792]
@@ -494,16 +522,99 @@ texture_normal = ExtResource("11_efxa6")
 [node name="CuvarkaUI" parent="CanvasLayer" unique_id=520091918 instance=ExtResource("12_dg77c")]
 visible = false
 
+[node name="OpremaUI" parent="CanvasLayer" unique_id=488811847 instance=ExtResource("14_vivmo")]
+visible = false
+
+[node name="OpremaButton" type="TextureButton" parent="CanvasLayer" unique_id=1889333360]
+z_index = -1
+offset_left = 1.0
+offset_top = 66.0
+offset_right = 129.0
+offset_bottom = 194.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("14_w48qg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LevelUI" type="Control" parent="CanvasLayer" unique_id=1147093487]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -59.0
+offset_bottom = 59.0
+grow_horizontal = 0
+script = ExtResource("16_2cqfq")
+
+[node name="UkupnoGold" type="TextureRect" parent="CanvasLayer" unique_id=101205055]
+offset_left = 566.0
+offset_top = 59.0
+offset_right = 640.0
+offset_bottom = 82.0
+texture = ExtResource("17_074og")
+expand_mode = 1
+script = ExtResource("18_82xsv")
+
+[node name="Label" type="Label" parent="CanvasLayer/UkupnoGold" unique_id=172596013]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 6.0
+offset_right = 66.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/UkupnoGold" unique_id=699332746]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 19.0
+offset_bottom = 16.0
+texture = ExtResource("18_cegan")
+expand_mode = 1
+
+[node name="UkupnoMeso" type="TextureRect" parent="CanvasLayer" unique_id=801593596]
+offset_left = 566.0
+offset_top = 78.0
+offset_right = 640.0
+offset_bottom = 101.0
+texture = ExtResource("17_074og")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/UkupnoMeso" unique_id=882093501]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 6.0
+offset_right = 66.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/UkupnoMeso" unique_id=132727665]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 8.0
+offset_right = 17.0
+offset_bottom = 16.0
+texture = ExtResource("20_getpj")
+expand_mode = 1
+
 [node name="FishSpawnPoint" type="Marker2D" parent="." unique_id=2046785600]
-position = Vector2(-44, 324)
+position = Vector2(-61, 326)
 gizmo_extents = 17.0
 
 [node name="FishSpawnTimer" type="Timer" parent="." unique_id=1630974917]
 wait_time = 4.0
 autostart = true
 
+[node name="BandarSpawnPoint" type="Marker2D" parent="." unique_id=1323280695]
+position = Vector2(-31, 279)
+
 [connection signal="body_entered" from="ShopArea" to="Player" method="_on_shop_area_body_entered"]
 [connection signal="pressed" from="CanvasLayer/DepthUI/+" to="Player" method="increase_depth"]
 [connection signal="pressed" from="CanvasLayer/DepthUI/-" to="Player" method="decrease_depth"]
 [connection signal="pressed" from="CanvasLayer/CatchPopupUI/Panel/OkButton" to="." method="_on_ok_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/RanacButton" to="." method="_on_ranac_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/OpremaButton" to="." method="_on_oprema_button_pressed"]

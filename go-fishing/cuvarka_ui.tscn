@@ -15,6 +15,7 @@ grow_vertical = 2
 script = ExtResource("1_37hsn")
 
 [node name="Panel" type="Panel" parent="." unique_id=1641139573]
+z_index = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -37,6 +38,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_tsmey")
+expand_mode = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1065490028]
 layout_mode = 1
@@ -58,9 +60,9 @@ columns = 3
 [node name="Label" type="Label" parent="Panel" unique_id=598788865]
 layout_mode = 0
 offset_left = 35.5
-offset_top = 7.5
+offset_top = 6.5
 offset_right = 105.5
-offset_bottom = 26.5
+offset_bottom = 25.5
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 
@@ -71,7 +73,7 @@ anchors_preset = -1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -14.5
-offset_top = 4.5
+offset_top = 3.5
 offset_right = -3.5
 offset_bottom = 13.5
 grow_horizontal = 0
