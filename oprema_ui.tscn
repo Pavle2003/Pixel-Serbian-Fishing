@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://7ks3sbina1q8"]
+
+[ext_resource type="Script" uid="uid://dlm5gi2ct613p" path="res://oprema_ui.gd" id="1_t4frj"]
+
+[node name="OpremaUI" type="Control" unique_id=488811847]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t4frj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=109857019]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.003921569)
+
+[node name="Panel" type="Panel" parent="." unique_id=1566273827]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1749425129]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 40.0
+
+[node name="TopBar" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=610365259]
+layout_mode = 2
+
+[node name="MamacTab" type="Button" parent="Panel/VBoxContainer/TopBar" unique_id=1108806664]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Mamac
+"
+
+[node name="UdiceTab" type="Button" parent="Panel/VBoxContainer/TopBar" unique_id=898575495]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Udice"
+
+[node name="StrunaTab" type="Button" parent="Panel/VBoxContainer/TopBar" unique_id=1039210294]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Struna
+"
+
+[node name="StapTab" type="Button" parent="Panel/VBoxContainer/TopBar" unique_id=1338124074]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Stap"
+
+[node name="CloseBtn" type="Button" parent="Panel/VBoxContainer/TopBar" unique_id=1476369495]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Close"
+
+[node name="Body" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1672502053]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="Panel/VBoxContainer/Body" unique_id=1086309192]
+layout_mode = 2
+columns = 3
+
+[node name="DetailPanel" type="PanelContainer" parent="Panel/VBoxContainer/Body" unique_id=1010457623]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="Panel/VBoxContainer/Body/DetailPanel" unique_id=1497520951]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="Panel/VBoxContainer/Body/DetailPanel" unique_id=6824663]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/Body/DetailPanel" unique_id=340103044]
+layout_mode = 2
+
+[node name="ItemDesc" type="Label" parent="Panel/VBoxContainer/Body/DetailPanel" unique_id=1247379281]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="ItemStats" type="Label" parent="Panel/VBoxContainer/Body/DetailPanel" unique_id=182278017]
+layout_mode = 2
+
+[node name="EquipBtn" type="Button" parent="Panel/VBoxContainer/Body/DetailPanel" unique_id=897596912]
+layout_mode = 2
+text = "Opremi
+"
+
+[node name="Footer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1364158540]
+layout_mode = 2
+
+[node name="CountLabel" type="Label" parent="Panel/VBoxContainer/Footer" unique_id=1082497127]
+layout_mode = 2
+
+[node name="EquippedLabel" type="Label" parent="Panel/VBoxContainer/Footer" unique_id=2119018699]
+layout_mode = 2
